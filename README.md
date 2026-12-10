@@ -7,8 +7,11 @@
 
 | 线 | 基于上游 | 固件 | 状态 |
 |---|---|---|---|
-| **v0.4.1（当前）** | v0.4.1 | `opendm40-v0.4.1-zh.bin` — 634,240 字节，CRC-32 `bd941428` | 作者机器上日常在用；完整回归未做完（见[已知问题](#已知问题)）|
+| **v0.4.1（当前）** | v0.4.1 | `opendm40-v0.4.1-zh.bin` — 634,240 字节，CRC-32 `9a95bd4a`（zh13）| 作者机器上日常在用；完整回归未做完（见[已知问题](#已知问题)）|
 | v0.4.0（上一版） | v0.4.0 | `opendm40-v0.4.0-zh.bin` — 632,576 字节，CRC-32 `fd8d01b6` | 稳定版，可随时回退 |
+
+> 最新 Release 仍是 **`v0.4.1-zh12`**（CRC `bd941428`）；仓库里的 zh13 是它之后的三处汉化补丁，
+> 已实机验证，未单独发 Release。见[版本对照](#版本对照)。
 
 两条线都已在 **DM40A 真机**上测试通过。
 
@@ -38,7 +41,7 @@
 |---|---|
 | **[中文使用说明书](docs/opendm40-中文使用说明书.md)** | 全部按键、手势、每一页怎么用、安全告警、已知限制，约 8 万字节 |
 | [更新记录](CHANGELOG.md) | 按日期列出所有改动 |
-| [固件源码（zh12）](source/opendm40-v0.4.1-zh12/README.md) | v0.4.1/zh12 完整源码、构建脚本与字体工具（MIT）|
+| [固件源码（zh13）](source/opendm40-v0.4.1-zh13/README.md) | v0.4.1/zh13 完整源码、构建脚本与字体工具（MIT）；zh12 的源码在 [source/opendm40-v0.4.1-zh12](source/opendm40-v0.4.1-zh12/README.md) |
 | [firmware/说明.md](firmware/说明.md) | 四份镜像分别是什么、该刷哪个 |
 | [刷机与构建记录](docs/刷机与构建记录.md) | 历史构建记录（v0.3.0/v0.4.0）；当前版本看源码 README |
 | [开发记录](docs/开发记录.md) | 设计取舍、走过的弯路、验证方法（给想改代码的人）|
@@ -46,13 +49,14 @@
 
 ## 要刷的文件
 
-> **直接下载（推荐）**：[Releases · v0.4.1-zh12](
-> https://github.com/xingyan4117-sketch/OpenDM40-Chinese/releases/latest)
-> —— 附件里就是 `opendm40-v0.4.1-zh.bin` 和 `SHA256SUMS.txt`。
-> 也可以直接从仓库取 [firmware/opendm40-v0.4.1-zh.bin](firmware/opendm40-v0.4.1-zh.bin)。
+> **直接下载**：[firmware/opendm40-v0.4.1-zh.bin](firmware/opendm40-v0.4.1-zh.bin)
+> —— 仓库里这份就是最新的 zh13。
+> Release 附件还停在 `v0.4.1-zh12`（[Releases](
+> https://github.com/xingyan4117-sketch/OpenDM40-Chinese/releases/latest)，CRC `bd941428`），
+> 想回到那一版就从 Release 取。
 
 **`firmware/opendm40-v0.4.1-zh.bin`** —— 634,240 字节，
-CRC-32 `bd941428`，SHA-256 `c1a54fc8…4819f87eb`
+CRC-32 `9a95bd4a`，SHA-256 `118b67f7…edc3a265`
 
 想回退到 v0.4.0 稳定版就刷 `firmware/opendm40-v0.4.0-zh.bin` —— 632,576 字节，
 CRC-32 `fd8d01b6`，SHA-256 `b2ce5084…b763`；要回 zh11 则从 Release `v0.4.1-zh11`
@@ -67,7 +71,8 @@ CRC-32 `fd8d01b6`，SHA-256 `b2ce5084…b763`；要回 zh11 则从 Release `v0.4
 
 | 版本 | CRC-32 | 内容 |
 |---|---|---|
-| **zh12** | `bd941428` | **当前版本**：速率 chip / 状态栏告警徽标改英文，红色告警弹窗中文（基于 zh11）|
+| **zh13** | `9a95bd4a` | **当前版本**：设置 → 告警 三行全中文（蜂鸣器音量 / 危险告警 高·音量·关闭 / 插孔告警 开·仅 A 插孔·关）|
+| zh12 | `bd941428` | 上一版，也是最新 Release：速率 chip / 状态栏告警徽标改英文，红色告警弹窗中文（基于 zh11）|
 | zh11 | `09785939` | 上一版：移植到上游 v0.4.1（六标签设置、9 档关机、暗屏方式、图库多选批量删除）|
 | zh10 | `fd8d01b6` | v0.4.0 最终版：示波器五页全汉化、弹窗满宽、触发页两行布局 |
 | zh9 | `12200498` | 移植到上游 v0.4.0（四通道示波器、协议解码器）|
@@ -138,6 +143,8 @@ CRC-32 `fd8d01b6`，SHA-256 `b2ce5084…b763`；要回 zh11 则从 Release `v0.4
 - **设置页**：v0.4.0 是单页滚动 **24 项**；v0.4.1 是**六个标签**
   （显示 / 告警 / 电源 / 万用表 / 示波器 / 其他），两种布局的行标签与选项值都是中文
   （暗屏时间 5分 / 电源方式 自动 (按视图) / 显示行 柱状图 / U盘 只读 …）
+- **设置 → 告警**（zh13 起整页中文）：**蜂鸣器音量** `0 %–100 %`（`−` / `+`，10 % 一格）、
+  **危险告警** 高 / 音量 / 关闭、**插孔告警** 开 / 仅 A 插孔 / 关
 - **量程页**：电压设置 / 电流设置 / 电阻设置 / **电容设置** / **二极管** /
   **频率/温度** / **功率设置**，自动+ 更安全：不降到 mV / 保持限值 / 波形 /
   确定 / 保险丝自检 / 涌流
@@ -383,22 +390,26 @@ python tools/upload_zh.py firmware/dm40_v_2_6-stock.bin --update --wait 120
 
 ## 从源码重建
 
-**v0.4.1 / zh12（当前版本）的完整源码已随仓库发布**：
-[`source/opendm40-v0.4.1-zh12/`](source/opendm40-v0.4.1-zh12/README.md)（MIT）。
+**v0.4.1 / zh13（当前版本）的完整源码已随仓库发布**：
+[`source/opendm40-v0.4.1-zh13/`](source/opendm40-v0.4.1-zh13/README.md)（MIT）。
+zh12 的源码在 [`source/opendm40-v0.4.1-zh12/`](source/opendm40-v0.4.1-zh12/README.md)，
+两者只差 `danger.rs` / `app.rs` / `ui.rs` 三个文件的三行。
 
 ```bash
-cd source/opendm40-v0.4.1-zh12
-./build-zh12.sh
+cd source/opendm40-v0.4.1-zh13
+./build-zh13.sh
 ```
 
 需要 Rust（`thumbv7em-none-eabihf` + `llvm-tools` + `rust-src`）、Python 3 和
 bash / git-bash；首次构建需要网络让 Cargo 取依赖。产物是
-`firmware/dm40_opendm40_v0.4.1.bin`。仓库里的 zh12 镜像就是这份源码构建的，
-全新构建结果与 Release 附件**逐字节相同**（CRC `bd941428`）。环境细节、字体
-重建和目录说明见源码目录的 [README](source/opendm40-v0.4.1-zh12/README.md)。
+`firmware/dm40_opendm40_v0.4.1.bin`。仓库里现在这份镜像（zh13，`9a95bd4a`）就是
+该源码构建的；zh12 的源码在全新构建下也与 Release `bd941428` **逐字节相同**。
+环境细节、字体重建和目录说明见源码目录的
+[README](source/opendm40-v0.4.1-zh13/README.md)。
 
 | 版本 | 源码 | 说明 |
 |---|---|---|
+| v0.4.1（zh13）| `source/opendm40-v0.4.1-zh13/` | 完整源码，直接构建（当前）|
 | v0.4.1（zh11/zh12）| `source/opendm40-v0.4.1-zh12/` | 完整源码，直接构建 |
 | v0.3.0（zh1–zh8）| `patch/` 的文本锚点脚本 | 按编号 2 → 35 顺序跑，见下 |
 | v0.4.0（zh9/zh10）| 旧线，未单独发布源码 | 改动见 [CHANGELOG.md](CHANGELOG.md) |
@@ -505,4 +516,3 @@ A2 区（同样零等待）只剩零头，三个区域里只有 C 区（慢速 f
 
 opendm40 上游标注其状态为 **Experimental**：只在一台 DM40A 上实测，
 DM40B / DM40C 仅在模拟器验证。涉及 A 插孔通电流的功能未上真机。
-
